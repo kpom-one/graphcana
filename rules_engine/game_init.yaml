@@ -1,0 +1,47 @@
+# Initial game state configuration
+game_setup:
+  deck_size: 60
+  starting_hand_size: 7
+  starting_lore: 0
+  starting_turn: 1
+  starting_player: p1
+
+players:
+  - id: p1
+    name: "Player 1"
+  - id: p2
+    name: "Player 2"
+
+zones:
+  - deck
+  - hand
+  - play
+  - discard
+  - inkwell
+
+# Starting state template
+initial_state:
+  turn: 1
+  active_player: p1
+  phase: main
+  players:
+    p1:
+      lore: 0
+      zones:
+        deck: []  # Will be populated from deck list
+        hand: []  # Will draw starting_hand_size cards
+        play: []
+        discard: []
+        inkwell: []
+      ink_available: 0
+      ink_total: 0
+    p2:
+      lore: 0
+      zones:
+        deck: []
+        hand: []
+        play: []
+        discard: []
+        inkwell: []
+      ink_available: 0
+      ink_total: 0

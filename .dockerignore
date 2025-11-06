@@ -1,0 +1,43 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Database and backups (will be mounted as volumes)
+data/graphcana.db*
+backups/
+
+# Node modules (npm ci will reinstall)
+lenses/node_modules/
+
+# Built frontend (will be built in container)
+lenses/dist/
+
+# Documentation
+*.md
+docs/
+
+# Tests
+tests/

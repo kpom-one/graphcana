@@ -1,0 +1,834 @@
+openapi: 3.0.3
+info:
+  title: Graphcana API
+  version: 1.0.0
+  description: |
+    Graph-native game state engine for Disney Lorcana TCG with ML integration.
+
+    **Core Concept**: Graphcana represents game state as a NetworkX MultiDiGraph where:
+    - Nodes = game entities (players, cards, zones, abilities, effects)
+    - Edges = relationships and legal actions
+
+    **Philosophy**: Pure functional flow - no phase tracking, no memory between actions.
+    Each API call replays the log from scratch to generate the current graph state.
+
+servers:
+  - url: http://localhost:8008
+    description: Local development server
+
+tags:
+  - name: Graph Generation
+    description: Core endpoint for generating game state graphs
+  - name: Game Management
+    description: Save and load game logs
+  - name: Deck Management
+    description: List and retrieve deck files
+  - name: Views
+    description: Lenses SPA routes
+  - name: Assets
+    description: Static assets and proxies
+
+paths:
+  /generate-graph:
+    post:
+      tags:
+        - Graph Generation
+      summary: Generate graph state from log lines
+      description: |
+        **Primary API endpoint** - Given log lines, decks, and a seed, replays the game
+        and returns the complete graph state at the end of the log.
+
+        This is a pure function: same inputs always produce the same output.
+        No state is stored server-side between calls.
+      operationId: generateGraph
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateGraphRequest'
+            examples:
+              simpleGame:
+                summary: Simple 2-turn game
+                value:
+                  lines:
+                    - "s:t1"
+                    - "i:simba-protective-cub"
+                    - "pass"
+                  seed: 42
+                  decks:
+                    p1: "blurple"
+                    p2: "yellow-steel"
+              emptyGame:
+                summary: Just initialized state
+                value:
+                  lines: []
+                  seed: 12345
+                  decks:
+                    p1: "blurple"
+                    p2: "yellow-steel"
+      responses:
+        '200':
+          description: Successfully generated graph state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphState'
+        '400':
+          description: Invalid request (missing fields, wrong types)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                missingLines:
+                  value:
+                    error: "Missing 'lines' in request body"
+                wrongType:
+                  value:
+                    error: "'seed' must be an integer"
+        '404':
+          description: Deck not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error during processing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /generate-game-tree:
+    post:
+      tags:
+        - Graph Generation
+      summary: Generate game tree from log lines
+      description: |
+        **Game tree endpoint** - Given log lines, decks, and a seed, generates a graph-of-graphs
+        representing all possible game states and transitions.
+
+        Each meta-node represents a complete game state (explored or unexplored).
+        Each meta-edge represents a possible action transition between states.
+
+        This explores the game tree:
+        - Explored nodes: States that were actually reached in the provided log
+        - Unexplored nodes: States that could have been reached via alternative actions
+
+        Useful for ML training, game analysis, and decision tree visualization.
+      operationId: generateGameTree
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateGraphRequest'
+            examples:
+              simpleGame:
+                summary: Simple 2-turn game
+                value:
+                  lines:
+                    - "s:t1"
+                    - "i:simba-protective-cub"
+                    - "pass"
+                  seed: 42
+                  decks:
+                    p1: "blurple"
+                    p2: "yellow-steel"
+      responses:
+        '200':
+          description: Successfully generated game tree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameTree'
+        '400':
+          description: Invalid request (missing fields, wrong types)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Deck not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Server error during processing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /games:
+    get:
+      tags:
+        - Game Management
+      summary: List all saved games
+      description: Returns a list of all games stored in the database.
+      operationId: listGames
+      responses:
+        '200':
+          description: List of games
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  games:
+                    type: array
+                    items:
+                      type: string
+                    example: ["test.log", "my-game.log", "game2.log"]
+        '500':
+          description: Failed to list games
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - Game Management
+      summary: Save or update a game in the database
+      description: |
+        Persists a game log to the SQLite database.
+
+        **Storage Format**:
+        - Newline-delimited log lines
+        - Seed (integer or hand-spec format like "xxxxxxx.xxxxxxx.yy")
+        - Foreign keys to deck records in the database
+      operationId: saveGame
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveGameRequest'
+      responses:
+        '200':
+          description: Game saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  gamename:
+                    type: string
+                    example: "my-game"
+                  game_id:
+                    type: integer
+                    example: 42
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to save game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /games/{gamename}:
+    get:
+      tags:
+        - Game Management
+      summary: Load a game from the database
+      description: Retrieves a saved game log from the SQLite database and returns it in the same format as the POST /games endpoint expects.
+      operationId: loadGame
+      parameters:
+        - name: gamename
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Name of the game to load (no path traversal allowed)
+          example: "my-game"
+      responses:
+        '200':
+          description: Game loaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveGameRequest'
+        '400':
+          description: Invalid gamename (path traversal attempt)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Game not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to load game
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /decks:
+    get:
+      tags:
+        - Deck Management
+      summary: List all available decks
+      description: Returns a list of all .dek files in the data/decks directory.
+      operationId: listDecks
+      responses:
+        '200':
+          description: List of deck filenames
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  decks:
+                    type: array
+                    items:
+                      type: string
+                    example: ["blurple.dek", "yellow-steel.dek", "amber-steel.dek"]
+
+  /decks/{filename}:
+    get:
+      tags:
+        - Deck Management
+      summary: Get a specific deck's contents
+      description: |
+        Parses a .dek file and returns the deck list.
+
+        **Deck File Format** (.dek):
+        ```
+        3 Card Name - Title
+        4 Another Card - Subtitle
+        # Comments are ignored
+        ```
+      operationId: getDeck
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Deck filename (must end in .dek, no path traversal)
+          example: "blurple.dek"
+      responses:
+        '200':
+          description: Parsed deck contents
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeckContents'
+        '400':
+          description: Invalid filename
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Deck not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /:
+    get:
+      tags:
+        - Views
+      summary: Root redirect
+      description: |
+        Redirects to /lenses (301 permanent redirect).
+      responses:
+        '301':
+          description: Permanent redirect to /lenses
+
+  /lenses:
+    get:
+      tags:
+        - Views
+      summary: Lenses SPA Root
+      description: |
+        Serves the Lenses single-page application (Svelte).
+
+        The Lenses SPA provides two main views:
+        - Games Lens: Browse and analyze saved games
+        - Decks Lens: Browse and view deck contents with card images
+      responses:
+        '200':
+          description: HTML page
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /lenses/games:
+    get:
+      tags:
+        - Views
+      summary: Games Lens
+      description: |
+        Serves the Games lens of the Lenses SPA - game browser and analysis interface.
+
+        **Features**:
+        - List all saved games in sidebar
+        - Navigate through log lines
+        - View game metadata (seed, decks, line count)
+        - Tabbed interface: Overview, Graph (coming soon), Play (coming soon), Meta (coming soon)
+
+        **URL Patterns**:
+        - `/lenses/games` - Games list
+        - `/lenses/games/<gamename>/<tab>` - Specific game with tab (overview, graph, play, meta)
+      responses:
+        '200':
+          description: HTML page (Lenses SPA)
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /lenses/decks:
+    get:
+      tags:
+        - Views
+      summary: Decks Lens
+      description: |
+        Serves the Decks lens of the Lenses SPA - deck browser interface.
+
+        **Features**:
+        - List all available decks in sidebar
+        - View deck contents with card images
+        - Grid-based card image layout
+        - Display deck metadata (name, total cards)
+        - Count badges on cards with multiple copies
+      responses:
+        '200':
+          description: HTML page (Lenses SPA)
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /card-image/{card_name}:
+    get:
+      tags:
+        - Assets
+      summary: Proxy for card images
+      description: |
+        Redirects to the actual Lorcana API image URL for a given card name.
+        Card name is normalized before lookup.
+      operationId: getCardImage
+      parameters:
+        - name: card_name
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "simba-protective-cub"
+      responses:
+        '302':
+          description: Redirect to card image
+        '404':
+          description: Card not found or no image available
+
+  /lib/{filename}:
+    get:
+      tags:
+        - Assets
+      summary: Serve library files (legacy)
+      description: Serves JS/CSS files from visualizer/lib directory (legacy support)
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "vis-network.min.js"
+      responses:
+        '200':
+          description: File contents
+
+  /assets/{filename}:
+    get:
+      tags:
+        - Assets
+      summary: Serve Lenses SPA assets
+      description: Serves compiled Lenses SPA assets (JS/CSS bundles) from lenses/dist/assets
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "index-abc123.js"
+      responses:
+        '200':
+          description: File contents
+
+  /data/{filename}:
+    get:
+      tags:
+        - Assets
+      summary: Serve data files
+      description: Serves data files like card backs from data directory
+      parameters:
+        - name: filename
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "card-back.png"
+      responses:
+        '200':
+          description: File contents
+
+components:
+  schemas:
+    GenerateGraphRequest:
+      type: object
+      required:
+        - lines
+        - seed
+        - decks
+      properties:
+        lines:
+          type: array
+          items:
+            type: string
+          description: |
+            Array of log lines in Graphcana DSL format.
+
+            **Log DSL Commands**:
+            - `s:t1` - Start turn 1
+            - `i:card-name` - Ink a card
+            - `p:card-name` - Play a card
+            - `q:card-instance` - Quest with a character
+            - `c:attacker defender` - Challenge
+            - `s:song-name:singer-instance` - Sing a song
+            - `b:ability-name action` - Bag ability interaction
+            - `pass` - End turn
+          example:
+            - "s:t1"
+            - "i:simba-protective-cub"
+            - "pass"
+        seed:
+          type: integer
+          description: Random seed for deck shuffling and game randomness
+          example: 42
+        decks:
+          type: object
+          description: Player ID to deck name mapping
+          additionalProperties:
+            type: string
+          example:
+            p1: "blurple"
+            p2: "yellow-steel"
+
+    SaveGameRequest:
+      type: object
+      required:
+        - gamename
+        - lines
+        - seed
+        - decks
+      properties:
+        gamename:
+          type: string
+          description: Name for the saved game (no path traversal)
+          example: "my-game"
+        lines:
+          type: array
+          items:
+            type: string
+          description: Array of log lines
+          example:
+            - "s:t1"
+            - "i:simba-protective-cub"
+            - "pass"
+        seed:
+          type: integer
+          example: 42
+        decks:
+          type: object
+          additionalProperties:
+            type: string
+          example:
+            p1: "blurple"
+            p2: "yellow-steel"
+
+    GraphState:
+      type: object
+      description: Complete graph state representation
+      required:
+        - nodes
+        - edges
+        - metadata
+      properties:
+        nodes:
+          type: object
+          description: |
+            Keyed by node ID. Each node represents a game entity.
+
+            **Node Types**:
+            - `player` - Player state (lore, ink available)
+            - `zone` - Card zones (deck, hand, discard, inkwell, play)
+            - `character` - Characters in play
+            - `item` - Items in play
+            - `card_in_zone` - Cards in hidden zones
+            - `ability` - Triggered abilities
+            - `static-effect` - Continuous effects
+            - `turn` - Turn state
+          additionalProperties:
+            $ref: '#/components/schemas/GraphNode'
+          example:
+            "player:p1":
+              type: "player"
+              properties:
+                lore: 0
+                ink_available: 1
+            "character:Simba.42":
+              type: "character"
+              properties:
+                name: "Simba - Protective Cub"
+                strength: 3
+                willpower: 4
+                cost: 3
+                lore: 1
+        edges:
+          type: array
+          description: |
+            Array of directed edges representing relationships and legal actions.
+
+            **Edge Types**:
+            - Structural: `owned_by`, `in_zone`, `triggered`, `from_source`, `modifies`
+            - Action: `can_quest`, `can_challenge`, `can_ink`, `can_play`, `can_sing`, `can_target`, `can_accept`, `can_decline`
+          items:
+            $ref: '#/components/schemas/GraphEdge'
+          example:
+            - from: "character:Simba.42"
+              to: "zone:play:p1"
+              type: "in_zone"
+            - from: "character:Simba.42"
+              to: "player:p1"
+              type: "can_quest"
+        metadata:
+          type: object
+          description: Additional game state information
+          properties:
+            active_player:
+              type: string
+              example: "p1"
+            turn_number:
+              type: integer
+              example: 1
+            phase:
+              type: string
+              example: "main"
+          additionalProperties: true
+
+    GraphNode:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - player
+            - zone
+            - character
+            - item
+            - card_in_zone
+            - ability
+            - static-effect
+            - turn
+          description: Node type
+        properties:
+          type: object
+          description: Type-specific properties
+          additionalProperties: true
+
+    GraphEdge:
+      type: object
+      required:
+        - from
+        - to
+        - type
+      properties:
+        from:
+          type: string
+          description: Source node ID
+          example: "character:Simba.42"
+        to:
+          type: string
+          description: Target node ID
+          example: "player:p1"
+        type:
+          type: string
+          description: Edge type (relationship or action)
+          example: "can_quest"
+        properties:
+          type: object
+          description: Optional edge properties
+          additionalProperties: true
+
+    DeckContents:
+      type: object
+      required:
+        - name
+        - cards
+        - total
+      properties:
+        name:
+          type: string
+          description: Deck name (without .dek extension)
+          example: "blurple"
+        cards:
+          type: array
+          items:
+            type: object
+            properties:
+              count:
+                type: integer
+                example: 3
+              name:
+                type: string
+                example: "Simba - Protective Cub"
+        total:
+          type: integer
+          description: Total number of cards in deck
+          example: 60
+
+    GameTree:
+      type: object
+      description: |
+        Game tree structure representing all possible game states and transitions.
+
+        **Structure**:
+        - Meta-nodes represent explored game states only
+        - Meta-edges represent action transitions (log lines)
+        - Explored edges have a target state (to field is not null)
+        - Unexplored edges have no target (to field is null)
+      required:
+        - nodes
+        - edges
+        - metadata
+      properties:
+        nodes:
+          type: object
+          description: |
+            Map of state ID to explored state node.
+            Only explored states are included - unexplored branches are represented
+            by edges with to: null.
+          additionalProperties:
+            $ref: '#/components/schemas/ExploredState'
+          example:
+            "state_0":
+              explored: true
+              line_index: 0
+              game_state:
+                nodes: {}
+                edges: []
+                metadata: {}
+        edges:
+          type: array
+          description: |
+            List of meta-edges representing transitions between states.
+            Each edge represents a possible action from a state.
+          items:
+            $ref: '#/components/schemas/GameTreeEdge'
+          example:
+            - from: "state_0"
+              to: "state_1"
+              log_line: "s:t1"
+              explored: true
+            - from: "state_0"
+              to: null
+              log_line: "i:elsa-snow-queen"
+              explored: false
+        metadata:
+          type: object
+          description: Summary statistics about the game tree
+          properties:
+            total_states:
+              type: integer
+              description: Total number of states in the tree
+              example: 4
+            explored_states:
+              type: integer
+              description: Number of explored states (from the log)
+              example: 4
+            unexplored_branches:
+              type: integer
+              description: Number of unexplored alternative branches
+              example: 23
+
+    ExploredState:
+      type: object
+      description: A game state that was actually reached in the log
+      required:
+        - explored
+        - line_index
+        - game_state
+      properties:
+        explored:
+          type: boolean
+          enum: [true]
+          description: Always true for explored states
+        line_index:
+          type: integer
+          description: Index in the log where this state was reached
+          example: 0
+        game_state:
+          $ref: '#/components/schemas/GraphState'
+          description: Complete game state at this point
+
+    GameTreeEdge:
+      type: object
+      description: |
+        An edge in the game tree representing a log line transition.
+
+        The edge IS the log line - it represents the action taken (or that could be taken)
+        to transition from one state to another.
+      required:
+        - from
+        - to
+        - log_line
+        - explored
+      properties:
+        from:
+          type: string
+          description: Source state ID
+          example: "state_0"
+        to:
+          type: string
+          nullable: true
+          description: Target state ID (null for unexplored edges)
+          example: "state_1"
+        log_line:
+          type: string
+          description: The log line (action) that causes this transition
+          example: "s:t1"
+        explored:
+          type: boolean
+          description: Whether this log line was actually executed in the provided log
+          example: true
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Human-readable error message
+          example: "Missing 'lines' in request body"

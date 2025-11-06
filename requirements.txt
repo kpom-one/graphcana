@@ -1,0 +1,11 @@
+# Graphcana - Graph-native game state engine for Disney Lorcana TCG
+
+# Web framework
+Flask>=3.0.0
+gunicorn>=21.0.0
+
+# Graph library
+networkx>=3.0
+
+# YAML parsing
+PyYAML>=6.0

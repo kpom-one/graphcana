@@ -1,0 +1,33 @@
+# Graphcana - Docker Compose configuration
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./.htpasswd:/etc/nginx/.htpasswd:ro
+    depends_on:
+      - graphcana
+    restart: unless-stopped
+
+  graphcana:
+    build: .
+    expose:
+      - "8008"
+    volumes:
+      # Persist database and backups
+      - ./data:/app/data
+      - ./backups:/app/backups
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8008/decks').read()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

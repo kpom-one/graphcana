@@ -1,0 +1,21 @@
+# seed:5 p1:blurple p2:yellow-steel
+s:t1
+i:dumbo-ninth-wonder-of-the-universe
+pass
+s:t2
+i:pluto-guard-dog
+p:mulan-disguised-soldier
+b:where-do-i-sign-in target:pluto-guard-dog
+pass
+s:t3
+i:tipo-growing-son
+p:tipo-growing-son
+b:measure-me-again target:sail-the-azurite-sea
+pass
+s:t4
+i:rhino-one-sixteenth-wolf
+p:the-troubadour-musical-narrator
+q:mulan-disguised-soldier.6
+pass
+s:t5
+i:hypnotic-strength

@@ -1,0 +1,424 @@
+{
+  "edges": [
+    {
+      "from": "turn",
+      "to": "p2",
+      "type": "active_player"
+    },
+    {
+      "from": "p1-deck",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-hand",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-discard",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-inkwell",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-lore",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "card-in-zone-4",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-6",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "pass",
+      "from": "p2",
+      "to": "turn",
+      "type": "can_pass"
+    },
+    {
+      "from": "p2-deck",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-hand",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-discard",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-inkwell",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-lore",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "card-in-zone-8",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "i:rhino-one-sixteenth-wolf",
+      "from": "card-in-zone-8",
+      "to": "p2-inkwell",
+      "type": "can_ink"
+    },
+    {
+      "action_line": "p:rhino-one-sixteenth-wolf",
+      "from": "card-in-zone-8",
+      "to": "play",
+      "type": "can_play"
+    },
+    {
+      "from": "card-in-zone-10",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "i:aurora-holding-court",
+      "from": "card-in-zone-10",
+      "to": "p2-inkwell",
+      "type": "can_ink"
+    },
+    {
+      "action_line": "p:aurora-holding-court",
+      "from": "card-in-zone-10",
+      "to": "play",
+      "type": "can_play"
+    },
+    {
+      "from": "card-in-zone-11",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "p:fire-the-cannons!",
+      "from": "card-in-zone-11",
+      "to": "play",
+      "type": "can_play"
+    },
+    {
+      "from": "card-in-zone-12",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "i:pete-games-referee",
+      "from": "card-in-zone-12",
+      "to": "p2-inkwell",
+      "type": "can_ink"
+    },
+    {
+      "from": "card-in-zone-13",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-15",
+      "to": "p1-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "basil-practiced-detective.3",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "basil-practiced-detective.3",
+      "to": "play",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-16",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "i:pluto-guard-dog",
+      "from": "card-in-zone-16",
+      "to": "p2-inkwell",
+      "type": "can_ink"
+    },
+    {
+      "from": "card-in-zone-17",
+      "to": "p2-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "daisy-duck-donalds-date.7",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "daisy-duck-donalds-date.7",
+      "to": "play",
+      "type": "in_zone"
+    },
+    {
+      "action_line": "q:daisy-duck-donalds-date.7",
+      "from": "daisy-duck-donalds-date.7",
+      "to": "p2-lore",
+      "type": "can_quest"
+    },
+    {
+      "from": "card-in-zone-18",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-19",
+      "to": "p1-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-20",
+      "to": "p1-discard",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-21",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-22",
+      "to": "p1-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-23",
+      "to": "p2-hand",
+      "type": "in_zone"
+    }
+  ],
+  "metadata": {
+    "active_player": "p2",
+    "edge_count": 40,
+    "node_count": 33,
+    "turn": 4
+  },
+  "nodes": {
+    "basil-practiced-detective.3": {
+      "card_name": "basil-practiced-detective",
+      "cost": 1,
+      "damage": 0,
+      "entered_turn": 1,
+      "exerted": false,
+      "owner": "p1",
+      "type": "character"
+    },
+    "card-in-zone-10": {
+      "card_name": "aurora-holding-court",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-11": {
+      "card_name": "fire-the-cannons!",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-12": {
+      "card_name": "pete-games-referee",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-13": {
+      "card_name": "tiana-restaurant-owner",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-15": {
+      "card_name": "belle-accomplished-mystic",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-16": {
+      "card_name": "pluto-guard-dog",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-17": {
+      "card_name": "sven-reindeer-steed",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-18": {
+      "card_name": "madam-mim-elephant",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-19": {
+      "card_name": "dumbo-ninth-wonder-of-the-universe",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-20": {
+      "card_name": "sail-the-azurite-sea",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "discard"
+    },
+    "card-in-zone-21": {
+      "card_name": "sail-the-azurite-sea",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-22": {
+      "card_name": "elsa-the-fifth-spirit",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-23": {
+      "card_name": "tiana-restaurant-owner",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-4": {
+      "card_name": "elsa-spirit-of-winter",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-6": {
+      "card_name": "genie-wish-fulfilled",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-8": {
+      "card_name": "rhino-one-sixteenth-wolf",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "daisy-duck-donalds-date.7": {
+      "card_name": "daisy-duck-donalds-date",
+      "cost": 1,
+      "damage": 0,
+      "entered_turn": 2,
+      "exerted": false,
+      "owner": "p2",
+      "type": "character"
+    },
+    "p1": {
+      "drops_available": 0,
+      "ink_available": 1,
+      "ink_total": 3,
+      "lore": 0,
+      "type": "player"
+    },
+    "p1-deck": {
+      "card_count": 51,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "deck"
+    },
+    "p1-discard": {
+      "card_count": 1,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "discard"
+    },
+    "p1-hand": {
+      "card_count": 4,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "hand"
+    },
+    "p1-inkwell": {
+      "card_count": 3,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "inkwell"
+    },
+    "p1-lore": {
+      "card_count": 0,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "lore"
+    },
+    "p2": {
+      "drops_available": 1,
+      "ink_available": 1,
+      "ink_total": 1,
+      "lore": 0,
+      "type": "player"
+    },
+    "p2-deck": {
+      "card_count": 51,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "deck"
+    },
+    "p2-discard": {
+      "card_count": 0,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "discard"
+    },
+    "p2-hand": {
+      "card_count": 7,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "hand"
+    },
+    "p2-inkwell": {
+      "card_count": 1,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "inkwell"
+    },
+    "p2-lore": {
+      "card_count": 0,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "lore"
+    },
+    "play": {
+      "owner": null,
+      "type": "zone",
+      "zone": "play"
+    },
+    "seed": {
+      "type": "seed",
+      "value": "012345d.42319ae.82"
+    },
+    "turn": {
+      "active_player": "p2",
+      "number": 4,
+      "phase": "main",
+      "type": "turn"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "edges": [
+    {
+      "from": "turn",
+      "to": "p1",
+      "type": "active_player"
+    },
+    {
+      "from": "p1-deck",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-hand",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-discard",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-inkwell",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "p1-lore",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "card-in-zone-1",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-2",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-4",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-5",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-7",
+      "to": "p1-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "p2-deck",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-hand",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-discard",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-inkwell",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "p2-lore",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "card-in-zone-9",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-10",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-12",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-13",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-14",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-15",
+      "to": "p1-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-16",
+      "to": "p2-hand",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-17",
+      "to": "p2-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "mulan-disguised-soldier.6",
+      "to": "p2",
+      "type": "owned_by"
+    },
+    {
+      "from": "mulan-disguised-soldier.6",
+      "to": "play",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-18",
+      "to": "p2-discard",
+      "type": "in_zone"
+    },
+    {
+      "from": "card-in-zone-20",
+      "to": "p1-inkwell",
+      "type": "in_zone"
+    },
+    {
+      "from": "tipo-growing-son.11",
+      "to": "p1",
+      "type": "owned_by"
+    },
+    {
+      "from": "tipo-growing-son.11",
+      "to": "play",
+      "type": "in_zone"
+    },
+    {
+      "from": "bag-0-measure-me-again",
+      "to": "p1",
+      "type": "triggered"
+    },
+    {
+      "from": "bag-0-measure-me-again",
+      "to": "tipo-growing-son.11",
+      "type": "from_source"
+    },
+    {
+      "action_line": "b:measure-me-again",
+      "from": "bag-0-measure-me-again",
+      "to": "tipo-growing-son.11",
+      "type": "can_accept"
+    },
+    {
+      "action_line": "b:measure-me-again decline",
+      "from": "bag-0-measure-me-again",
+      "to": "bag-0-measure-me-again",
+      "type": "can_decline"
+    }
+  ],
+  "metadata": {
+    "active_player": "p1",
+    "edge_count": 34,
+    "node_count": 33,
+    "turn": 3
+  },
+  "nodes": {
+    "bag-0-measure-me-again": {
+      "ability": "measure-me-again",
+      "player": "p1",
+      "source": "tipo-growing-son.11",
+      "type": "ability"
+    },
+    "card-in-zone-1": {
+      "card_name": "sail-the-azurite-sea",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-10": {
+      "card_name": "pete-games-referee",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-12": {
+      "card_name": "lady-family-dog",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-13": {
+      "card_name": "penny-bolts-person",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-14": {
+      "card_name": "rhino-one-sixteenth-wolf",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-15": {
+      "card_name": "dumbo-ninth-wonder-of-the-universe",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-16": {
+      "card_name": "tiana-restaurant-owner",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-17": {
+      "card_name": "pluto-guard-dog",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-18": {
+      "card_name": "pluto-guard-dog",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "discard"
+    },
+    "card-in-zone-2": {
+      "card_name": "madam-mim-elephant",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-20": {
+      "card_name": "tipo-growing-son",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "inkwell"
+    },
+    "card-in-zone-4": {
+      "card_name": "madam-mim-elephant",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-5": {
+      "card_name": "tick-tock-ever-present-pursuer",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-7": {
+      "card_name": "dumbo-ninth-wonder-of-the-universe",
+      "owner": "p1",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "card-in-zone-9": {
+      "card_name": "tiana-restaurant-owner",
+      "owner": "p2",
+      "type": "card_in_zone",
+      "zone": "hand"
+    },
+    "mulan-disguised-soldier.6": {
+      "card_name": "mulan-disguised-soldier",
+      "cost": 1,
+      "damage": 0,
+      "entered_turn": 2,
+      "exerted": false,
+      "owner": "p2",
+      "type": "character"
+    },
+    "p1": {
+      "drops_available": 0,
+      "ink_available": 0,
+      "ink_total": 2,
+      "lore": 0,
+      "type": "player"
+    },
+    "p1-deck": {
+      "card_count": 52,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "deck"
+    },
+    "p1-discard": {
+      "card_count": 0,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "discard"
+    },
+    "p1-hand": {
+      "card_count": 5,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "hand"
+    },
+    "p1-inkwell": {
+      "card_count": 2,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "inkwell"
+    },
+    "p1-lore": {
+      "card_count": 0,
+      "owner": "p1",
+      "type": "zone",
+      "zone": "lore"
+    },
+    "p2": {
+      "drops_available": 0,
+      "ink_available": 0,
+      "ink_total": 1,
+      "lore": 0,
+      "type": "player"
+    },
+    "p2-deck": {
+      "card_count": 51,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "deck"
+    },
+    "p2-discard": {
+      "card_count": 0,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "discard"
+    },
+    "p2-hand": {
+      "card_count": 7,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "hand"
+    },
+    "p2-inkwell": {
+      "card_count": 1,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "inkwell"
+    },
+    "p2-lore": {
+      "card_count": 0,
+      "owner": "p2",
+      "type": "zone",
+      "zone": "lore"
+    },
+    "play": {
+      "owner": null,
+      "type": "zone",
+      "zone": "play"
+    },
+    "seed": {
+      "type": "seed",
+      "value": 5
+    },
+    "tipo-growing-son.11": {
+      "card_name": "tipo-growing-son",
+      "cost": 2,
+      "damage": 0,
+      "entered_turn": 3,
+      "exerted": false,
+      "owner": "p1",
+      "type": "character"
+    },
+    "turn": {
+      "active_player": "p1",
+      "number": 3,
+      "phase": "main",
+      "type": "turn"
+    }
+  }
+}

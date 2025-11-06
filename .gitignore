@@ -1,0 +1,36 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+*/node_modules
+lenses/dist
+
+data/*.db
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database (SQLite)
+data/graphcana.db
+data/graphcana.db-shm
+data/graphcana.db-wal
+
+# Backups
+backups/
+
+# Auth
+.htpasswd
